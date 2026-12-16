@@ -63,3 +63,9 @@ The production build serves the compiled frontend and API from the Express serve
 ## License
 
 MIT
+
+## Quality checks
+
+[![Node.js CI](https://github.com/SAMEERSHARMA2804/Stoxify/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMEERSHARMA2804/Stoxify/actions/workflows/ci.yml)
+
+The GitHub Actions workflow installs the locked dependencies with `npm ci`, runs the TypeScript check (`npm run check`), and creates a production build (`npm run build`). Database-backed and authentication flows still require their configured services and environment variables for end-to-end verification.
