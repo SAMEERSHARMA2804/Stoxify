@@ -7,7 +7,8 @@ import {
   type InsertInteraction,
   type Stock,
   type InvestmentProfile,
-  type SubmitPreferencesRequest
+  type SubmitPreferencesRequest,
+  type PortfolioAllocation
 } from "@shared/schema";
 import { eq, sql, inArray } from "drizzle-orm";
 
@@ -69,7 +70,7 @@ export class DatabaseStorage implements IStorage {
     const [updated] = await db.update(investmentProfiles)
       .set({
         investmentGoal: prefs.investmentGoal,
-        preferredSectors: prefs.preferredSectors,
+        preferredSectors: [...prefs.preferredSectors] as string[],
         geography: prefs.geography,
         capital: prefs.capital,
         preferenceVector,
